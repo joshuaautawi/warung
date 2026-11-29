@@ -1,0 +1,25 @@
+services:
+  warung:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: warung:local
+    restart: unless-stopped
+    ports:
+      - "${PORT:-8080}:8080"
+    environment:
+      ADDR: "0.0.0.0:8080"
+      DB_PATH: "/data/warung.db"
+      COOKIE_SECURE: "${COOKIE_SECURE:-false}"
+      # Leave empty to preserve password changes made through the application.
+      WARUNG_PASSWORD: "${WARUNG_PASSWORD:-}"
+    volumes:
+      - warung_data:/data
+    logging:
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "3"
+
+volumes:
+  warung_data:

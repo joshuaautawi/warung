@@ -1,0 +1,31 @@
+{{define "login"}}<!doctype html>
+<html lang="id">
+<head>
+ <meta charset="utf-8">
+ <meta name="viewport" content="width=device-width,initial-scale=1">
+ <meta name="theme-color" content="#184c40">
+ <title>Masuk · {{.Shop}}</title>
+ <link rel="icon" href="/static/favicon.svg" type="image/svg+xml">
+ <link rel="stylesheet" href="/static/app.css">
+</head>
+<body class="login-body">
+ <main class="login-shell">
+  <div class="brand login-brand"><span class="brand-mark">{{icon "meal"}}</span><span>warung<span class="brand-dot">.</span><small>CATAT RAPI, USAHA MAJU</small></span></div>
+  <section class="login-card" aria-labelledby="login-heading">
+   <div class="login-symbol">{{icon "bag"}}</div>
+   <div class="eyebrow">{{.Shop}}</div>
+   <h1 id="login-heading">Selamat datang kembali.</h1>
+   <p>Masukkan password untuk membuka catatan warung Anda.</p>
+   {{if .Error}}<div class="login-error" role="alert">{{.Error}}</div>{{end}}
+   <form action="/login" method="post" class="login-form">
+    <label for="password">Password warung</label>
+    <input id="password" type="password" name="password" required minlength="8" maxlength="72" autocomplete="current-password" placeholder="Masukkan password" autofocus {{if .Error}}aria-describedby="password-help"{{end}}>
+    <span id="password-help" class="login-help">Cukup satu password, tanpa username.</span>
+    <button type="submit" class="button primary">Masuk ke warung</button>
+   </form>
+   <div class="login-remember">{{icon "check"}} Tetap masuk selama 30 hari di perangkat ini.</div>
+  </section>
+  <p class="login-footer">Usaha kecil. Mimpi besar.</p>
+ </main>
+</body>
+</html>{{end}}
